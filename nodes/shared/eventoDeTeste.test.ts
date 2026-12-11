@@ -41,6 +41,21 @@ describe("o gatilho usa a regra depois de conferir a assinatura", () => {
     const r = await new ZapApiTrigger().webhook.call(ctx as never);
     expect(r.workflowData).toBeUndefined();
   });
+  it("sonda com assinatura inválida leva 401, não o 'ok' da regra", async () => {
+    let status = 0;
+    const ctx = {
+      getNodeParameter: (n: string) => (n === "verifySignature" ? true : ["message.received"]),
+      getBodyData: () => teste(true),
+      getHeaderData: () => ({ "x-zap-probe": "1", "x-zapapi-signature-256": "sha256=errada" }),
+      getWorkflowStaticData: () => ({ secret: "segredo" }),
+      getRequestObject: () => ({}),
+      getResponseObject: () => ({ status: (c: number) => ((status = c), { send: () => undefined }) }),
+      helpers: { returnJsonArray: (x: unknown) => x },
+    };
+    const r = await new ZapApiTrigger().webhook.call(ctx as never);
+    expect(status).toBe(401);
+    expect(r).toEqual({ noWebhookResponse: true });
+  });
   it("evento real segue para o fluxo", async () => {
     const ctx = {
       getNodeParameter: (n: string) => (n === "verifySignature" ? false : ["message.received"]),
