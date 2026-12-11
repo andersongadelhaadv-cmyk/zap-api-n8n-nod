@@ -21,6 +21,9 @@ validada com um `GET /instances`.
   instância na URL do n8n e guarda o secret HMAC; ao **desativar**, limpa o webhook.
   Cada evento recebido é verificado via `X-ZapAPI-Signature-256` (HMAC) — pode desligar
   em *Verify Signature*, mas não é recomendado em produção.
+  O evento de teste `instance.test` (botão "Testar webhook" e a sonda automática da
+  ZAP-API) recebe 200 e **não roda o fluxo**; o teste manual só roda o fluxo se você
+  escolher `instance.test` em *Events*.
 
 ### Requisitos do Trigger
 
@@ -31,7 +34,7 @@ validada com um `GET /instances`.
 
 ## Publicação (mantenedor)
 
-```bash
-cd n8n-node && npm run build && npm publish --access public
-```
-Requer `npm login` com permissão no pacote.
+Só pela CI deste repositório (GitHub Actions, Trusted Publishing com provenance, exigidos
+pela verificação do n8n): suba a `version` no `package.json` num PR e faça o merge na `main`.
+A CI publica sozinha quando a versão é nova. **Não rode `npm publish` à mão**: o pacote sairia
+sem provenance e a verificação do n8n cai.
