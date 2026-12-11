@@ -12,6 +12,7 @@ import {
 } from "n8n-workflow";
 import { getInstances } from "../shared/loadOptions";
 import { verifySignature } from "../shared/verifySignature";
+import { ignorarEventoDeTeste } from "../shared/eventoDeTeste";
 
 const EVENT_OPTIONS = [
   "call.received",
@@ -193,6 +194,13 @@ export class ZapApiTrigger implements INodeType {
         res.status(401).send("invalid signature");
         return { noWebhookResponse: true };
       }
+    }
+
+    // Teste da ZAP-API (sonda automática ou "Testar webhook"): responde 200 e não
+    // roda o fluxo, salvo se o cliente escolheu instance.test em Events.
+    const events = this.getNodeParameter("events") as string[];
+    if (ignorarEventoDeTeste(body, this.getHeaderData() as Record<string, unknown>, events)) {
+      return { webhookResponse: "ok" };
     }
 
     return {
