@@ -51,7 +51,7 @@ export async function getInstances(
 /** Nome na lista; instância suspensa ou cancelada avisa no próprio nome (o envio por ela falha). */
 export function rotuloDaInstancia(i: { instanceId?: string; id?: string; displayName?: string; status?: string }): string {
   const nome = (i.displayName || i.instanceId || i.id || "") as string;
-  if (i.status === "suspended") return `${nome} (suspensa)`;
-  if (i.status === "cancelled") return `${nome} (cancelada)`;
+  if (i.status === "suspended") return `${nome} (suspended)`;
+  if (i.status === "cancelled") return `${nome} (cancelled)`;
   return nome;
 }

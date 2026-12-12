@@ -12,15 +12,15 @@ describe("nó ZAP-API: o n8n barra o envio vazio antes de chamar a API", () => {
     expect(campo("mediaUrl").required).toBe(true);
   });
   it("Phone explica o formato", () => {
-    expect(campo("phone").description).toMatch(/DDI/);
+    expect(campo("phone").description).toMatch(/country code/);
   });
 });
 
 describe("lista de instâncias", () => {
   it("mostra o nome e avisa suspensa/cancelada", () => {
     expect(rotuloDaInstancia({ instanceId: "inst_1", displayName: "Escritório", status: "active" })).toBe("Escritório");
-    expect(rotuloDaInstancia({ instanceId: "inst_1", displayName: "Escritório", status: "suspended" })).toBe("Escritório (suspensa)");
-    expect(rotuloDaInstancia({ instanceId: "inst_1", status: "cancelled" })).toBe("inst_1 (cancelada)");
+    expect(rotuloDaInstancia({ instanceId: "inst_1", displayName: "Escritório", status: "suspended" })).toBe("Escritório (suspended)");
+    expect(rotuloDaInstancia({ instanceId: "inst_1", status: "cancelled" })).toBe("inst_1 (cancelled)");
   });
 });
 

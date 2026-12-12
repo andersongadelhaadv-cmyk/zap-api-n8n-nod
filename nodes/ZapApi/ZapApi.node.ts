@@ -8,8 +8,8 @@ export class ZapApi implements INodeType {
     icon: { light: "file:zapapi.svg", dark: "file:zapapi.svg" },
     group: ["output"],
     version: 1,
-    subtitle: '={{"Enviar para " + $parameter["phone"]}}',
-    description: "Enviar mensagens WhatsApp via ZAP-API",
+    subtitle: '={{"Send to " + $parameter["phone"]}}',
+    description: "Send WhatsApp messages through ZAP-API",
     defaults: { name: "ZAP-API" },
     inputs: [NodeConnectionTypes.Main],
     outputs: [NodeConnectionTypes.Main],
@@ -49,7 +49,7 @@ export class ZapApi implements INodeType {
         default: "",
         required: true,
         description:
-          "Escolha a instância. Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>."
+          "Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>"
       },
       {
         displayName: "Phone",
@@ -59,7 +59,7 @@ export class ZapApi implements INodeType {
         required: true,
         placeholder: "5511999999999",
         description:
-          "Número de destino com DDI e DDD, só dígitos (ex.: 5511999999999). Para grupo, use o ID terminado em @g.us.",
+          "Destination number with country code and area code, digits only (e.g. 5511999999999). For a group, use the ID ending in @g.us.",
         routing: { send: { type: "body", property: "phone" } }
       },
       {
@@ -83,7 +83,7 @@ export class ZapApi implements INodeType {
         typeOptions: { rows: 3 },
         default: "",
         required: true,
-        description: "Texto da mensagem",
+        description: "Message text",
         displayOptions: { show: { type: ["text"] } },
         // O campo do wire chama-se `body` — a API rejeita `text` com 400
         // ("body é obrigatório para type=text"). O `name` interno segue "text"
@@ -96,8 +96,8 @@ export class ZapApi implements INodeType {
         type: "string",
         default: "",
         required: true,
-        placeholder: "https://exemplo.com/arquivo.pdf",
-        description: "Link público (https) do arquivo. Precisa abrir sem login.",
+        placeholder: "https://example.com/file.pdf",
+        description: "Public HTTPS link to the file. It must open without a login.",
         displayOptions: { show: { type: ["image", "audio", "video", "document"] } },
         routing: { send: { type: "body", property: "mediaUrl" } }
       },
