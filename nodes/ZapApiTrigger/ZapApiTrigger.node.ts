@@ -45,8 +45,8 @@ export class ZapApiTrigger implements INodeType {
     icon: { light: "file:zapapi.svg", dark: "file:zapapi.svg" },
     group: ["trigger"],
     version: 1,
-    subtitle: '={{"Eventos: " + $parameter["events"].join(", ")}}',
-    description: "Inicia o workflow em eventos do WhatsApp (ZAP-API)",
+    subtitle: '={{"Events: " + $parameter["events"].join(", ")}}',
+    description: "Starts the workflow on WhatsApp events (ZAP-API)",
     defaults: { name: "ZAP-API Trigger" },
     inputs: [],
     outputs: [NodeConnectionTypes.Main],
@@ -62,7 +62,7 @@ export class ZapApiTrigger implements INodeType {
     properties: [
       {
         displayName:
-          "Ativar este trigger SOBRESCREVE o webhook configurado na instância (uma URL por instância). Ao desativar, o webhook é limpo.",
+          "Activating this trigger OVERWRITES the webhook configured on the instance (one URL per instance). Deactivating it clears the webhook.",
         name: "overwriteNotice",
         type: "notice",
         default: "",
@@ -75,7 +75,7 @@ export class ZapApiTrigger implements INodeType {
         default: "",
         required: true,
         description:
-          "Escolha a instância. Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
+          "Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>",
       },
       {
         displayName: "Events",
@@ -84,7 +84,7 @@ export class ZapApiTrigger implements INodeType {
         options: EVENT_OPTIONS,
         default: ["message.received"],
         required: true,
-        description: "Quais eventos disparam o workflow",
+        description: "Which events start the workflow",
       },
       {
         displayName: "Verify Signature",
@@ -97,7 +97,7 @@ export class ZapApiTrigger implements INodeType {
       },
       {
         displayName:
-          "Com a verificação desligada, qualquer um que souber a URL do webhook pode disparar este fluxo. Mantenha ligada em produção.",
+          "With verification off, anyone who knows the webhook URL can start this workflow. Keep it on in production.",
         name: "noVerifyNotice",
         type: "notice",
         default: "",
@@ -135,14 +135,14 @@ export class ZapApiTrigger implements INodeType {
           })) as { webhookSecret?: string };
         } catch (error) {
           throw new NodeApiError(this.getNode(), error as JsonObject, {
-            message: `Falha ao registrar o webhook na instância ${instanceId} (verifique o token, o ID da instância e se a URL do n8n é pública HTTPS)`,
+            message: `Could not register the webhook on instance ${instanceId} (check the token, the instance ID and that the n8n URL is public HTTPS)`,
           });
         }
 
         if (!response?.webhookSecret) {
           throw new NodeOperationError(
             this.getNode(),
-            "A ZAP-API não retornou o webhookSecret ao registrar — não é possível verificar a assinatura. Verifique a versão da API.",
+            "ZAP-API did not return the webhookSecret on registration, so the signature cannot be verified. Check the API version.",
           );
         }
         this.getWorkflowStaticData("node").secret = response.webhookSecret;
@@ -163,7 +163,7 @@ export class ZapApiTrigger implements INodeType {
           // Best-effort: a instância pode já não existir. Registra e segue —
           // desativar o workflow não pode falhar por causa disso.
           this.logger.warn(
-            `ZAP-API: não foi possível limpar o webhook da instância ${instanceId}: ${(error as Error).message}`,
+            `ZAP-API: could not clear the webhook of instance ${instanceId}: ${(error as Error).message}`,
           );
         }
         const staticData = this.getWorkflowStaticData("node");

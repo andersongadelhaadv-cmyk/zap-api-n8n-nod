@@ -1,40 +1,47 @@
 # n8n-nodes-zap-api
 
-Community node da [ZAP-API](https://zap-api.tech/integracoes/n8n?utm_source=n8n&utm_medium=readme) (WhatsApp) para o [n8n](https://n8n.io).
+[n8n](https://n8n.io) community node for [ZAP-API](https://zap-api.tech/integracoes/n8n?utm_source=n8n&utm_medium=readme), a REST API for WhatsApp: send messages and start workflows from WhatsApp events.
 
-## Instalação
+> ZAP-API is an independent product. It is **not affiliated with, endorsed by or sponsored by Meta or WhatsApp**. "WhatsApp" is a trademark of its owner.
 
-n8n → **Settings → Community Nodes → Install** → `n8n-nodes-zap-api`.
+## Installation
 
-## Credential
+In n8n: **Settings → Community Nodes → Install** → `n8n-nodes-zap-api`.
 
-Crie uma credential **ZAP-API API**: `Base URL` (default `https://api.zap-api.tech/v1`)
-e seu **API Token** (`tk_...`, do painel → Instâncias). Ao salvar, a credential é
-validada com um `GET /instances`.
+## Credentials
+
+Create a **ZAP-API API** credential with:
+
+- **Base URL**: defaults to `https://api.zap-api.tech/v1`.
+- **API Token**: the instance token (`tk_...`), from the ZAP-API dashboard → Instances. Each token works for one instance.
+
+The credential is checked on save with `GET /instances`.
 
 ## Nodes
 
-- **ZAP-API** (ação): operação *Send* — envia texto / imagem / áudio / vídeo / documento
-  (`type` + `mediaUrl`).
-- **ZAP-API Trigger**: inicia o workflow em eventos (ex: `message.received`,
-  `message.status`, `instance.connected`, ...). Ao **ativar**, registra o webhook da
-  instância na URL do n8n e guarda o secret HMAC; ao **desativar**, limpa o webhook.
-  Cada evento recebido é verificado via `X-ZapAPI-Signature-256` (HMAC) — pode desligar
-  em *Verify Signature*, mas não é recomendado em produção.
-  O evento de teste `instance.test` (botão "Testar webhook" e a sonda automática da
-  ZAP-API) recebe 200 e **não roda o fluxo**; o teste manual só roda o fluxo se você
-  escolher `instance.test` em *Events*.
+- **ZAP-API** (action): the *Send* operation sends text, image, audio, video or document (`type` + `mediaUrl`).
+- **ZAP-API Trigger**: starts the workflow on events such as `message.received`, `message.status` and `instance.connected`.
+  - When the workflow is **activated**, the node registers the instance webhook to the n8n URL and stores the HMAC secret. When it is **deactivated**, the webhook is cleared.
+  - Every incoming event is checked with the `X-ZapAPI-Signature-256` HMAC header. You can turn this off in *Verify Signature*, but keep it on in production.
+  - The `instance.test` event always gets a 200 response. ZAP-API's automatic probe **never** runs the workflow; the dashboard's "Testar webhook" (Test webhook) button runs it only if you select `instance.test` in *Events*.
 
-### Requisitos do Trigger
+### Trigger requirements
 
-- A instância precisa de uma **URL pública HTTPS** (n8n Cloud ou self-hosted com ingress
-  público) — webhooks **não** são entregues a IP privado/localhost (proteção anti-SSRF).
-- **Atenção:** ativar o trigger **sobrescreve** um webhook já configurado na instância
-  (uma URL por instância).
+- The n8n instance needs a **public HTTPS URL** (n8n Cloud, or self-hosted with public ingress). Webhooks are not delivered to private IPs or localhost (SSRF protection).
+- Activating the trigger **overwrites** any webhook already set on the instance (one URL per instance).
 
-## Publicação (mantenedor)
+## Acceptable use
 
-Só pela CI deste repositório (GitHub Actions, Trusted Publishing com provenance, exigidos
-pela verificação do n8n): suba a `version` no `package.json` num PR e faça o merge na `main`.
-A CI publica sozinha quando a versão é nova. **Não rode `npm publish` à mão**: o pacote sairia
-sem provenance e a verificação do n8n cai.
+Send messages only to people who agreed to receive them (opt-in), and honour opt-out requests. Spam, bulk unsolicited messaging and any use that breaks WhatsApp's terms are not allowed. When your workflow handles personal data, you are the controller under the applicable data protection law (for example, Brazil's LGPD or the EU's GDPR).
+
+## Documentation (Portuguese)
+
+Integration guide in Portuguese: <https://zap-api.tech/integracoes/n8n?utm_source=n8n&utm_medium=readme>.
+
+## Publishing (maintainers)
+
+Publishing happens only through this repository's CI (GitHub Actions, Trusted Publishing with provenance, required for n8n verification). Bump `version` in `package.json` in a PR and merge it into `main`; the CI publishes when the version is new. **Do not run `npm publish` by hand**: the package would ship without provenance and n8n verification would fail.
+
+## License
+
+[MIT](LICENSE)

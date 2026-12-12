@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-zap-api",
-  "version": "0.1.11",
-  "description": "n8n community node para a ZAP-API (WhatsApp): enviar mensagens e reagir a eventos.",
+  "version": "0.2.0",
+  "description": "n8n community node for ZAP-API (WhatsApp): send messages and react to events.",
   "keywords": [
     "n8n-community-node-package",
     "whatsapp",
@@ -18,7 +18,7 @@
   },
   "author": {
     "name": "ZAP-API",
-    "email": "andersongadelha.adv@gmail.com",
+    "email": "suporte@zap-api.tech",
     "url": "https://zap-api.tech"
   },
   "scripts": {
